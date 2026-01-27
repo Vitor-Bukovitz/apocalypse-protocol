@@ -1,22 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://bkgeahwftyiij"]
+[gd_scene format=3 uid="uid://bkgeahwftyiij"]
 
 [ext_resource type="Script" uid="uid://c4fu2473k5bkn" path="res://entities/abstract_enemy/enemy.gd" id="1_i4a8g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5fu7i"]
 
-[node name="Enemy" type="CharacterBody3D"]
+[node name="Enemy" type="CharacterBody3D" unique_id=1329403898]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_i4a8g")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1733664356]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1121575576]
 shape = SubResource("BoxShape3D_5fu7i")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1386415008]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=291528934]
 shape = SubResource("BoxShape3D_5fu7i")
 
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]

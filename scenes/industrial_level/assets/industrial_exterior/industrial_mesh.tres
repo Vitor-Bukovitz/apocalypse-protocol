@@ -1,4 +1,4 @@
-[gd_resource type="MeshLibrary" load_steps=1436 format=4 uid="uid://3hkt6tsxpe6w"]
+[gd_resource type="MeshLibrary" format=4 uid="uid://3hkt6tsxpe6w"]
 
 [ext_resource type="Texture2D" uid="uid://crrupuj5y4tcw" path="res://scenes/industrial_level/assets/industrial_exterior/Industrial_exterior_v2_Building_1.png" id="1_aiesj"]
 [ext_resource type="Texture2D" uid="uid://c85s05d3b43p4" path="res://scenes/industrial_level/assets/industrial_exterior/Industrial_exterior_v2_Building_2.png" id="2_xcvul"]

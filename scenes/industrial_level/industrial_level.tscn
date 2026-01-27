@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://ce4by5hu75hgn"]
+[gd_scene format=3 uid="uid://ce4by5hu75hgn"]
 
 [ext_resource type="MeshLibrary" uid="uid://3hkt6tsxpe6w" path="res://scenes/industrial_level/assets/industrial_exterior/industrial_mesh.tres" id="1_6si6w"]
 [ext_resource type="PackedScene" uid="uid://bdgyefsokayw8" path="res://scenes/level/level.tscn" id="1_ekxki"]
@@ -129,18 +129,18 @@ _data = {
 &"cutscene": SubResource("Animation_4w5b6")
 }
 
-[node name="IndustrialLevel" instance=ExtResource("1_ekxki")]
+[node name="IndustrialLevel" unique_id=468788732 instance=ExtResource("1_ekxki")]
 enemy_scene = ExtResource("2_m2ywk")
 
-[node name="Environment" type="Node3D" parent="." index="0"]
+[node name="Environment" type="Node3D" parent="." index="0" unique_id=589119298]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" index="0"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" index="0" unique_id=1045982121]
 environment = SubResource("Environment_uk3xf")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." index="1"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." index="1" unique_id=974079719]
 navigation_mesh = SubResource("NavigationMesh_iqtne")
 
-[node name="Floor" type="GridMap" parent="NavigationRegion3D" index="0"]
+[node name="Floor" type="GridMap" parent="NavigationRegion3D" index="0" unique_id=1588878000]
 mesh_library = ExtResource("1_6si6w")
 cell_size = Vector3(16, 1, 16)
 data = {
@@ -148,7 +148,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="Buildings" type="GridMap" parent="NavigationRegion3D" index="1"]
+[node name="Buildings" type="GridMap" parent="NavigationRegion3D" index="1" unique_id=980219620]
 mesh_library = ExtResource("1_6si6w")
 cell_size = Vector3(1, 1, 1)
 data = {
@@ -156,25 +156,28 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="Marker3D" type="Marker3D" parent="SpawnPoints" index="0"]
+[node name="SpawnTimer" parent="." index="2"]
+unique_name_in_owner = true
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints" index="0" unique_id=1592324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2, 26)
 
-[node name="Marker3D2" type="Marker3D" parent="SpawnPoints" index="1"]
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints" index="1" unique_id=1700491624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2, -31)
 
-[node name="Marker3D3" type="Marker3D" parent="SpawnPoints" index="2"]
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints" index="2" unique_id=395101685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, -23)
 
-[node name="Marker3D4" type="Marker3D" parent="SpawnPoints" index="3"]
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints" index="3" unique_id=408803432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 2)
 
-[node name="Marker3D5" type="Marker3D" parent="SpawnPoints" index="4"]
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints" index="4" unique_id=1254456897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2, 28)
 
-[node name="Marker3D6" type="Marker3D" parent="SpawnPoints" index="5"]
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints" index="5" unique_id=1488778483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 5)
 
-[node name="Marker3D7" type="Marker3D" parent="SpawnPoints" index="6"]
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints" index="6" unique_id=1570928795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2, -12)
 
 [node name="Player" parent="." index="4"]
@@ -182,9 +185,9 @@ unique_name_in_owner = true
 process_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 5, 30)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5"]
-libraries = {
-&"": SubResource("AnimationLibrary_eigch")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=1784401267]
+libraries/ = SubResource("AnimationLibrary_eigch")
 speed_scale = 2.0
 script = ExtResource("3_pjf26")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="AnimationPlayer" method="_on_animation_finished"]

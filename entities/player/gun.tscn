@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://dvox5a71ah0bf"]
+[gd_scene format=4 uid="uid://dvox5a71ah0bf"]
 
 [ext_resource type="Texture2D" uid="uid://b4uiganjsmlfo" path="res://entities/player/assets/textures/material_diffuse.png" id="1_3t5up"]
 [ext_resource type="Script" uid="uid://dfscudguxwhdw" path="res://entities/player/gun.gd" id="1_kx0ky"]
@@ -83,19 +83,17 @@ _data = {
 &"shoot": SubResource("Animation_nyp5m")
 }
 
-[node name="Gun" type="Node3D"]
+[node name="Gun" type="Node3D" unique_id=1360192486]
 script = ExtResource("1_kx0ky")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1585666205]
 transform = Transform3D(-1, 8.44439e-08, 2.10847e-08, 4.2222e-08, 0.258819, 0.965926, 7.61094e-08, 0.965926, -0.258819, 0, 0, 0)
 mesh = SubResource("ArrayMesh_pv7db")
 skeleton = NodePath("")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_mlde8")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=823622686]
+libraries/ = SubResource("AnimationLibrary_mlde8")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=391711219]
 stream = ExtResource("3_c3ffp")
 volume_db = -20.0

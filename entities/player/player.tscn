@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://i8b13apl0m8"]
+[gd_scene format=3 uid="uid://i8b13apl0m8"]
 
 [ext_resource type="Script" uid="uid://dqpu7wkkdbdm3" path="res://entities/player/player.gd" id="1_auykd"]
 [ext_resource type="Texture2D" uid="uid://ccrexxrxak4lf" path="res://entities/player/assets/crosshair.png" id="2_jyfxi"]
 [ext_resource type="PackedScene" uid="uid://dvox5a71ah0bf" path="res://entities/player/gun.tscn" id="3_svxrk"]
 [ext_resource type="Shader" uid="uid://cwyynju876mh3" path="res://entities/player/aim.gdshader" id="3_wfx5l"]
+[ext_resource type="PackedScene" uid="uid://bcmfedfrsbefp" path="res://menu/pause_menu.tscn" id="5_fkugw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y68rv"]
 
@@ -15,42 +16,42 @@ height = 1.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ce0r"]
 shader = ExtResource("3_wfx5l")
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=553812134]
 script = ExtResource("1_auykd")
 
-[node name="StandingCollision" type="CollisionShape3D" parent="."]
+[node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=589148274]
 shape = SubResource("CapsuleShape3D_y68rv")
 
-[node name="CrouchingCollision" type="CollisionShape3D" parent="."]
+[node name="CrouchingCollision" type="CollisionShape3D" parent="." unique_id=1571812639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("CapsuleShape3D_reguy")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=1521266937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1186470278]
 current = true
 
-[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=120372604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
 spot_range = 50.0
 
-[node name="Light" type="OmniLight3D" parent="Head/Camera3D"]
+[node name="Light" type="OmniLight3D" parent="Head/Camera3D" unique_id=2083725189]
 omni_range = 2.0
 
-[node name="GunRayCast3D" type="RayCast3D" parent="Head/Camera3D"]
+[node name="GunRayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=93199949]
 target_position = Vector3(0, 0, -200)
 
-[node name="Gun" parent="Head" instance=ExtResource("3_svxrk")]
+[node name="Gun" parent="Head" unique_id=572193218 instance=ExtResource("3_svxrk")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.5, -0.3, -0.7)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1265307022]
 mesh = SubResource("CapsuleMesh_40qqu")
 
-[node name="HeadRayCast3D" type="RayCast3D" parent="."]
+[node name="HeadRayCast3D" type="RayCast3D" parent="." unique_id=1215614327]
 target_position = Vector3(0, 2, 0)
 
-[node name="UserInterface" type="Control" parent="."]
+[node name="UserInterface" type="Control" parent="." unique_id=839866283]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,7 +59,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Aim" type="TextureRect" parent="UserInterface"]
+[node name="Aim" type="TextureRect" parent="UserInterface" unique_id=1655635090]
 material = SubResource("ShaderMaterial_5ce0r")
 clip_contents = true
 custom_minimum_size = Vector2(10, 10)
@@ -79,7 +80,7 @@ size_flags_vertical = 4
 texture = ExtResource("2_jyfxi")
 expand_mode = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="UserInterface"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface" unique_id=705994092]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -90,7 +91,9 @@ grow_vertical = 0
 theme_override_constants/margin_left = 36
 theme_override_constants/margin_bottom = 36
 
-[node name="HPLabel" type="Label" parent="UserInterface/MarginContainer"]
+[node name="HPLabel" type="Label" parent="UserInterface/MarginContainer" unique_id=1046448462]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "HP: 100"
+
+[node name="PauseMenu" parent="." unique_id=1627285193 instance=ExtResource("5_fkugw")]

@@ -53,6 +53,8 @@ var snapped_to_stairs_last_frame: bool = false
 @onready var hp_label: Label = $UserInterface/MarginContainer/HPLabel
 @onready var user_interface: Control = $UserInterface
 
+const PAUSE_MENU: PackedScene = preload("res://menu/pause_menu.tscn")
+
 enum PlayerState {
 	WALKING, SPRINTING, CROUCHING
 }
