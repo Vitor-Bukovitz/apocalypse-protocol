@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkgeahwftyiij" path="res://entities/abstract_enemy/Enemy.tscn" id="1_623ui"]
 [ext_resource type="Texture2D" uid="uid://boput5hktjykd" path="res://entities/thin_man_enemy/assets/textures/Scene_-_Root_baseColor.png" id="2_7y6pp"]
-[ext_resource type="Script" path="res://entities/thin_man_enemy/thin_man_enemy.gd" id="2_rgonv"]
+[ext_resource type="Script" uid="uid://hv5vtq5qoye5" path="res://entities/thin_man_enemy/thin_man_enemy.gd" id="2_rgonv"]
 [ext_resource type="Texture2D" uid="uid://g2ee3gfeugra" path="res://entities/thin_man_enemy/assets/textures/Scene_-_Root_emissive.png" id="3_brrpn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ij3wl"]
@@ -351,7 +351,7 @@ tracks/28/keys = PackedFloat32Array(0, 1, 0.174786, 0.00360496, -0.0251372, 0.98
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cg1qn"]
 _data = {
-"mixamo_com": SubResource("Animation_pponb")
+&"mixamo_com": SubResource("Animation_pponb")
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wfm6e"]
@@ -632,8 +632,11 @@ transform = Transform3D(1, 4.54866e-18, 6.60493e-18, -4.54866e-18, 1, -2.77556e-
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ThinMan" index="1"]
 libraries = {
-"": SubResource("AnimationLibrary_cg1qn")
+&"": SubResource("AnimationLibrary_cg1qn")
 }
+
+[node name="NavigationAgent3D" parent="." index="1"]
+avoidance_enabled = true
 
 [node name="CollisionShape3D" parent="." index="2"]
 shape = SubResource("CapsuleShape3D_wfm6e")

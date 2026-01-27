@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dw2qlqvvogsxw"]
 
-[ext_resource type="Script" path="res://menu/menu.gd" id="1_0vtdw"]
+[ext_resource type="Script" uid="uid://by2r4o004d2dj" path="res://menu/menu.gd" id="1_0vtdw"]
 [ext_resource type="PackedScene" uid="uid://fxskh502jske" path="res://entities/thin_man_enemy/assets/thin_man.gltf" id="1_4pwnb"]
 [ext_resource type="Theme" uid="uid://yklraw1fvwcm" path="res://menu/assets/theme.tres" id="3_dvokr"]
 

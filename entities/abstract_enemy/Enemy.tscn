@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bkgeahwftyiij"]
 
-[ext_resource type="Script" path="res://entities/abstract_enemy/enemy.gd" id="1_i4a8g"]
+[ext_resource type="Script" uid="uid://c4fu2473k5bkn" path="res://entities/abstract_enemy/enemy.gd" id="1_i4a8g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5fu7i"]
 

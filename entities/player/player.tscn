@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://i8b13apl0m8"]
+[gd_scene load_steps=9 format=3 uid="uid://i8b13apl0m8"]
 
-[ext_resource type="Script" path="res://entities/player/player.gd" id="1_auykd"]
+[ext_resource type="Script" uid="uid://dqpu7wkkdbdm3" path="res://entities/player/player.gd" id="1_auykd"]
 [ext_resource type="Texture2D" uid="uid://ccrexxrxak4lf" path="res://entities/player/assets/crosshair.png" id="2_jyfxi"]
 [ext_resource type="PackedScene" uid="uid://dvox5a71ah0bf" path="res://entities/player/gun.tscn" id="3_svxrk"]
+[ext_resource type="Shader" uid="uid://cwyynju876mh3" path="res://entities/player/aim.gdshader" id="3_wfx5l"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y68rv"]
 
@@ -10,6 +11,9 @@
 height = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_40qqu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ce0r"]
+shader = ExtResource("3_wfx5l")
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_auykd")
@@ -55,6 +59,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Aim" type="TextureRect" parent="UserInterface"]
+material = SubResource("ShaderMaterial_5ce0r")
 clip_contents = true
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1

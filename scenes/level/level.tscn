@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bdgyefsokayw8"]
 
-[ext_resource type="Script" path="res://scenes/level/level.gd" id="1_sfph8"]
+[ext_resource type="Script" uid="uid://cuathr8hffjsa" path="res://scenes/level/level.gd" id="1_sfph8"]
 [ext_resource type="PackedScene" uid="uid://i8b13apl0m8" path="res://entities/player/player.tscn" id="2_kc6ur"]
 
 [node name="Level" type="Node3D"]

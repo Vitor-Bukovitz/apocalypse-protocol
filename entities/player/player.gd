@@ -63,7 +63,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_handle_collisions(delta)
 	_handle_shoot()
-	_handle_jump()
 	_head_bobbing(delta)
 	_movement(delta)
 	_snap_to_stairs()
@@ -104,10 +103,6 @@ func _handle_shoot() -> void:
 				enemy.hit()
 
 #region Movement Functions
-func _handle_jump() -> void:
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
 func _movement(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
